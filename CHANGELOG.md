@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **ADR-0001 migrated to the v2 format**: `decision`, `rejected` and
+  `revisit_if` one-liners in front-matter plus a generated
+  `docs/adr/INDEX.md`, so the scanner choice and its rejected alternatives are
+  readable without opening the record. Body untouched.
+- **`pre-commit` validates the ADR corpus** (unique ids, supersede symmetry,
+  index freshness).
+
 ## [v0.4.0] - 2026-11-25
 
 ### Added

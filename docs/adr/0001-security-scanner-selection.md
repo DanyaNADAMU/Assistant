@@ -1,3 +1,17 @@
+---
+id: ADR-0001
+title: Security scanner selection — one gate per supply-chain layer
+status: Accepted
+date: 2026-11-24
+deciders: [Danyanadamu]
+tags: [security, supply-chain, ci]
+supersedes: null
+superseded_by: null
+decision: "one pinned local tool per supply-chain layer: Trivy (image), CodeQL (SAST), uv audit (SCA), gitleaks (secrets), Sigstore provenance"
+rejected: "a third-party scanner suite (Snyk, Safety, SonarQube), because accounts, SaaS dependencies and paid advisory databases violate the zero-secrets catalog"
+revisit_if: "a layer loses its free/local option, or one first-party tool covers two layers without weakening either gate"
+---
+
 # ADR-0001: Security Scanner Selection — One Gate per Supply-Chain Layer
 
 * **Status**: Accepted
