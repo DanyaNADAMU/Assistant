@@ -1,0 +1,43 @@
+name: Rollback
+
+# Manual entry point for restoring a previous production release.
+#
+# Why a wrapper instead of dispatching the shared workflow directly: a reusable
+# workflow has no `workflow_dispatch` of its own, and this repository's
+# production host variables and deploy key live here, not in the public catalog.
+#
+# Rollback is not "git revert": `main` keeps moving, the target is an immutable
+# tag resolved to a digest, and the release being escaped from is marked failed
+# so the next incident cannot roll back into it.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to restore (e.g. v1.2.2)
+        type: string
+        required: true
+      reason:
+        description: Short incident reference recorded with the rollback
+        type: string
+        required: false
+        default: manual rollback
+
+permissions:
+  contents: read
+  packages: read
+  # Writing deployment statuses is what marks the failed release; without it
+  # the rollback still works but the history loses the "do not promote" mark.
+  deployments: write
+
+jobs:
+  rollback:
+    uses: Danyanadamu/Workflows/.github/workflows/rollback.yml@v1
+    with:
+      tag: ${{ inputs.tag }}
+      service: ${{ github.event.repository.name }}
+      host: ${{ vars.PROD_HOST }}
+      port: ${{ vars.PROD_PORT }}
+      user: apps
+    secrets:
+      deploy_key: ${{ secrets.PROD_DEPLOY_KEY }}
+      host_key: ${{ secrets.PROD_DEPLOY_HOST_KEY }}

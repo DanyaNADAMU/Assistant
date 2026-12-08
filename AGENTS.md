@@ -1,3 +1,12 @@
+---
+project: Assistant
+ruleset: 2
+class: service
+staging: actions
+production: ice
+summary: Multimodal Telegram bot and CLI suite for media ingestion, transcription and summarising.
+---
+
 # Assistant — Project Agent Rules
 
 This document defines project-specific architecture, operational invariants, and deployment boundaries for Assistant. It applies on top of global directives (`~/Projects/Agent/AGENTS.md`).
