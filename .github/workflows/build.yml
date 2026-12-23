@@ -103,9 +103,14 @@ jobs:
 
   test-deploy:
     needs: [build, attest]
+    # DISABLED 2026-11-29: the Actions LXC sandbox is handed over to a third
+    # party (autonomous friend sandbox, no longer an Infra-managed staging
+    # host), so nothing of ours may reach it. The staging contour moves to a
+    # dedicated testbed later; re-enable this job together with a new
+    # TEST_HOST once that exists.
     # Feature/fix branches deploy to the test sandbox (Actions LXC) for
     # validation; main is released to production via tags in release.yml.
-    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    if: false
     # attestations: read feeds deploy.yml's provenance verification with
     # the job token; anonymous lookups suffice on public repos, but the
     # explicit grant keeps the contour green either way.
