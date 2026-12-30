@@ -33,3 +33,10 @@ test sandbox; signed `v*` tags deploy to **Ice** (production).
 
 See [`SECURITY.md`](SECURITY.md). Secrets live in Ansible Vault (`Infra`) and are
 injected at runtime via `.env`; nothing secret is committed to this repository.
+
+## License
+
+Assistant is licensed under the **GNU Affero General Public License v3.0**
+([`LICENSE`](LICENSE)). A modified Assistant exposed to users over Telegram or
+HTTP must offer those users its modified source; plain GPL would not require
+that, because running a service is not distributing a binary.
