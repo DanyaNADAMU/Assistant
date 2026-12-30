@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **License: AGPL-3.0-only.** The bot answers users over Telegram and the CLI
+  serves a hosted instance, so the AGPL closes the loophole plain GPL leaves: a
+  modified fork run for users must publish its changes. `pyproject.toml` now
+  declares `license = "AGPL-3.0-only"` and ships `LICENSE` in the package.
+
 ## [v0.4.0] - 2026-11-25
 
 ### Added

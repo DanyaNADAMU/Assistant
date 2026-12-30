@@ -4,6 +4,8 @@ version = "0.3.0"
 description = "Universal multimodal Telegram bot and CLI for summarization, transcription, and analysis"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 authors = [
     { name = "NADAMU", email = "git@nada.mu" },
 ]
